@@ -833,34 +833,6 @@ h1 em, h2 em {
   opacity: 0.82;
 }
 
-.faq-section .section-header {
-  margin-bottom: 2rem;
-}
-
-.faq-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
-}
-
-.faq-item {
-  align-self: start;
-  padding: 1.15rem 1.3rem;
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-md);
-  background: var(--bg-paper);
-}
-
-.faq-item summary {
-  cursor: pointer;
-  font-weight: 700;
-}
-
-.faq-item p {
-  padding-top: 0.75rem;
-  color: var(--text-dark-muted);
-}
-
 .tour-load-status {
   position: fixed;
   inset: 0;
@@ -2505,9 +2477,6 @@ h1 em, h2 em {
   display: none;
 }
 
-/* ==========================================================================
-   GEO STRUCTURED TRAVEL & STAY FAQ
-   ========================================================================== */
 /* ==========================================================================
    SECTION 6: FULL-WIDTH 3-SLIDE WIZARD DESTINATION CARDS (12 SLIDES)
    ========================================================================== */
@@ -4277,10 +4246,6 @@ h1 em, h2 em {
     margin: -1.5rem 1rem 0;
   }
 
-  .faq-header-col {
-    position: static;
-  }
-
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -4397,10 +4362,6 @@ h1 em, h2 em {
 }
 
 @media (max-width: 768px) {
-  .faq-list {
-    grid-template-columns: 1fr;
-  }
-
   .brand-header-svg {
     width: 128px;
     height: 44px;

@@ -24,7 +24,6 @@ import { LocationsRoadMap } from './components/LocationsRoadMap';
 import { FacilitiesWizard } from './components/FacilitiesWizard';
 import { SaffronDiningWizard } from './components/SaffronDiningWizard';
 import { ExploreCollageSection } from './components/ExploreCollageSection';
-import { FAQSection } from './components/FAQSection';
 
 const RoomVirtualTour = lazy(() =>
   import('./components/virtual-tour/RoomVirtualTour').then((module) => ({
@@ -521,7 +520,6 @@ export const App: React.FC = () => {
 
       {/* Section 6: Multi-Photo Story Frames — Hotel Amil, Bakery & Nearby Hotspots */}
       <ExploreCollageSection />
-      <FAQSection />
       </main>
 
       {/* Architectural Luxury Footer */}
