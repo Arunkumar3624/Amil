@@ -606,15 +606,6 @@ export const App: React.FC = () => {
 
           <div className="footer-bottom">
             <p>© <span className="num">2026</span> {HOTEL_CONTACT.legalName}, Rajapalayam · All Rights Reserved.</p>
-            <div className="footer-utility-links">
-              <button type="button" className="footer-subtle-link" onClick={() => setShowIntro(true)}>
-                Replay Welcome Screen
-              </button>
-              <span aria-hidden="true">·</span>
-              <button type="button" className="footer-subtle-link" onClick={() => setAdminOpen(true)}>
-                3D Room Manager
-              </button>
-            </div>
             <p className="footer-tagline-italic">For Your Comfort...</p>
           </div>
         </div>
