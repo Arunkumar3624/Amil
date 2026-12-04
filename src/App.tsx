@@ -319,18 +319,6 @@ export const App: React.FC = () => {
             <p className="hero-lead">
               A 3-star hotel on <strong>NH-744 in Rajapalayam, Virudhunagar District</strong>, with air-conditioned rooms, an outdoor pool, Saffron Restaurant, Amil Bakery, Kings Bar, and banquet facilities.
             </p>
-            <div className="hero-cta-row">
-              <button
-                type="button"
-                className="btn-gold"
-                onClick={() => {
-                  const room = rooms.find((r) => r.id === selectedRoomId) ?? rooms[0];
-                  openBookingForRoom(room);
-                }}
-              >
-                Book Stay
-              </button>
-            </div>
           </div>
 
           <div className="hero-visual-stack">
