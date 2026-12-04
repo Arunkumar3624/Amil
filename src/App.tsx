@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Menu,
   X,
@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import {
   HOTEL_CONTACT,
+  INITIAL_ROOMS,
   type FacilityWizardItem,
   loadStoredRooms,
   saveStoredRooms,
@@ -17,13 +18,19 @@ import {
 import type { BookingDraft, Room } from './types/room';
 import { HotelAmilLogo } from './components/HotelAmilLogo';
 import { HotelAmilIntro } from './components/HotelAmilIntro';
-import { RoomVirtualTour } from './components/virtual-tour/RoomVirtualTour';
 import { AdminTourManager } from './components/AdminTourManager';
 import { BookingModal, addDaysISO } from './components/BookingModal';
 import { LocationsRoadMap } from './components/LocationsRoadMap';
 import { FacilitiesWizard } from './components/FacilitiesWizard';
 import { SaffronDiningWizard } from './components/SaffronDiningWizard';
 import { ExploreCollageSection } from './components/ExploreCollageSection';
+import { FAQSection } from './components/FAQSection';
+
+const RoomVirtualTour = lazy(() =>
+  import('./components/virtual-tour/RoomVirtualTour').then((module) => ({
+    default: module.RoomVirtualTour,
+  }))
+);
 
 interface LightboxState {
   roomName: string;
@@ -41,11 +48,11 @@ function shouldShowInitialIntro(): boolean {
 }
 
 export const App: React.FC = () => {
-  const [showIntro, setShowIntro] = useState<boolean>(() => shouldShowInitialIntro());
+  const [showIntro, setShowIntro] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const [rooms, setRooms] = useState<Room[]>(() => loadStoredRooms());
+  const [rooms, setRooms] = useState<Room[]>(INITIAL_ROOMS);
   const [tourRoomId, setTourRoomId] = useState<string | null>(null);
   const [adminOpen, setAdminOpen] = useState(false);
   const [bookingDraft, setBookingDraft] = useState<BookingDraft | null>(null);
@@ -62,6 +69,11 @@ export const App: React.FC = () => {
 
   const lightboxCloseRef = useRef<HTMLButtonElement>(null);
   const lightboxOpenerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    setShowIntro(shouldShowInitialIntro());
+    setRooms(loadStoredRooms());
+  }, []);
 
   const dismissIntro = () => {
     setShowIntro(false);
@@ -121,6 +133,7 @@ export const App: React.FC = () => {
       return;
     }
 
+    document.documentElement.classList.add('reveal-enabled');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -134,7 +147,10 @@ export const App: React.FC = () => {
     );
 
     els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('reveal-enabled');
+    };
   }, [rooms]);
 
   const handleUpdateRooms = (nextRooms: Room[]) => {
@@ -198,6 +214,7 @@ export const App: React.FC = () => {
   return (
     <>
       <HotelAmilIntro visible={showIntro} onComplete={dismissIntro} />
+      <a className="skip-link" href="#main-content">Skip to main content</a>
 
       {/* Header Navigation */}
       <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
@@ -296,11 +313,11 @@ export const App: React.FC = () => {
           <div className="hero-copy">
             <span className="eyebrow">Rajapalayam · NH-744 Madurai–Tenkasi Road</span>
             <h1>
-              Warm Welcome.<br />
-              <em>Peaceful Stays.</em>
+              Hotel Amil in<br />
+              <em>Rajapalayam</em>
             </h1>
             <p className="hero-lead">
-              A 3-star family and business sanctuary in <strong>Rajapalayam, Virudhunagar District</strong> — blending handcrafted wooden rooms, courtyard pool relaxation, and genuine Tamil Nadu hospitality along the Western Ghats corridor.
+              A 3-star hotel on <strong>NH-744 in Rajapalayam, Virudhunagar District</strong>, with air-conditioned rooms, an outdoor pool, Saffron Restaurant, Amil Bakery, Kings Bar, and banquet facilities.
             </p>
             <div className="hero-cta-row">
               <button
@@ -514,8 +531,9 @@ export const App: React.FC = () => {
       {/* Section 5: Interactive NH-744 Highway Road Map & Hotel Amil Popups */}
       <LocationsRoadMap onLaunch3D={() => setTourRoomId('deluxe-balcony')} />
 
-      {/* Section 6: Multi-Photo Story Frames — Hotel Amil, Bakery & Nearby Hotspots (replaces FAQ) */}
+      {/* Section 6: Multi-Photo Story Frames — Hotel Amil, Bakery & Nearby Hotspots */}
       <ExploreCollageSection />
+      <FAQSection />
       </main>
 
       {/* Architectural Luxury Footer */}
@@ -669,11 +687,15 @@ export const App: React.FC = () => {
       )}
 
       {/* 3D Interactive Room Modal */}
-      <RoomVirtualTour
-        room={activeTourRoom}
-        onClose={() => setTourRoomId(null)}
-        onReserveRoom={openBookingForRoom}
-      />
+      {activeTourRoom && (
+        <Suspense fallback={<div className="tour-load-status" role="status">Loading the room tour…</div>}>
+          <RoomVirtualTour
+            room={activeTourRoom}
+            onClose={() => setTourRoomId(null)}
+            onReserveRoom={openBookingForRoom}
+          />
+        </Suspense>
+      )}
 
       {/* Admin CMS for 3D Models & Hotspots */}
       <AdminTourManager

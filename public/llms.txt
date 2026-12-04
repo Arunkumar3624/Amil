@@ -2,6 +2,8 @@
 
 > 3-star hospitality flagship on the Kollam–Thirumangalam Highway (NH-744) in Rajapalayam, Tamil Nadu, India.
 
+Website: __SITE_URL__/
+
 ## Identity & Location
 - **Property Name:** Hotel Amil (Legal Entity: Amil Hotel Private Limited)
 - **Address:** 259-A, Madurai – Tenkasi Main Road (NH-744), Sundaranachiapuram PO, Rajapalayam – 626142, Virudhunagar District, Tamil Nadu, India

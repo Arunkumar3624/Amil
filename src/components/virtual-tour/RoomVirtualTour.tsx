@@ -23,9 +23,7 @@ export const RoomVirtualTour: React.FC<RoomVirtualTourProps> = ({
 
   const [activePreset, setActivePreset] = useState<string>('suite-vr');
   const [showHotspots, setShowHotspots] = useState(true);
-  const [showMiniPlan, setShowMiniPlan] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth > 768 : true
-  );
+  const [showMiniPlan, setShowMiniPlan] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
