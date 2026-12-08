@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Box, ChevronRight, Clock, Compass, MapPin, Navigation, X } from 'lucide-react';
+import { PalaceCardEdges } from './PalaceCardEdges';
 import {
   HOTEL_AMIL_ROAD_PINS,
   NEARBY_HOTSPOTS_FROM_AMIL,
@@ -131,6 +132,7 @@ export const LocationsRoadMap: React.FC<LocationsRoadMapProps> = ({ onLaunch3D }
           </div>
 
           <div className="route-road-stage reveal-sheet">
+            <PalaceCardEdges tone="gold" />
             <div className="route-corridor-bar">
               <span className="num">← Madurai Approach</span>
               <span className="route-hwy-badge num">

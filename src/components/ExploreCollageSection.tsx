@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Clock, MapPin } from 'lucide-react';
 import { TRAVEL_COLLAGE_FRAMES, type TravelCollageFrame } from '../data/hotelData';
+import { PalaceCardEdges } from './PalaceCardEdges';
 
 const DestinationWizardCard: React.FC<{ card: TravelCollageFrame }> = ({ card }) => {
   const [slideIdx, setSlideIdx] = useState(0);
@@ -75,6 +76,7 @@ const DestinationWizardCard: React.FC<{ card: TravelCollageFrame }> = ({ card })
 
       {/* Bottom Wizard Controls + Route Footer */}
       <div className="dest-card-footer">
+        <PalaceCardEdges tone="dark-gold" corners={['bl', 'br']} />
         {/* Desktop 3-Step Tabs (unnumbered) */}
         <div className="dest-slide-tabs" role="tablist" aria-label={`${card.title} photo slides`}>
           {card.slides.map((s, idx) => (

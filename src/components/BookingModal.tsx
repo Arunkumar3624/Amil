@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X, Check, AlertCircle } from 'lucide-react';
 import type { BookingDraft } from '../types/room';
 import { HOTEL_CONTACT } from '../data/hotelData';
+import { LuxuryDatePicker } from './LuxuryDatePicker';
 
 interface BookingModalProps {
   draft: BookingDraft | null;
@@ -190,24 +191,22 @@ export const BookingModal: React.FC<BookingModalProps> = ({ draft, onClose }) =>
             <div className="form-row form-row-2col-mobile">
               <div className="form-group">
                 <label htmlFor="modal-checkin">Check-In</label>
-                <input
+                <LuxuryDatePicker
                   id="modal-checkin"
-                  type="date"
-                  min={todayIso}
                   value={checkIn}
-                  onChange={(e) => handleCheckInChange(e.target.value)}
-                  required
+                  min={todayIso}
+                  onChange={handleCheckInChange}
+                  ariaLabel="Modal Check-In Date"
                 />
               </div>
               <div className="form-group">
                 <label htmlFor="modal-checkout">Check-Out</label>
-                <input
+                <LuxuryDatePicker
                   id="modal-checkout"
-                  type="date"
-                  min={isEventInquiry ? checkIn : addDaysISO(checkIn, 1)}
                   value={checkOut}
-                  onChange={(e) => handleCheckOutChange(e.target.value)}
-                  required
+                  min={isEventInquiry ? checkIn : addDaysISO(checkIn, 1)}
+                  onChange={handleCheckOutChange}
+                  ariaLabel="Modal Check-Out Date"
                 />
               </div>
             </div>

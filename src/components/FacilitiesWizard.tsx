@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 import { FACILITIES_WIZARD_DATA, type FacilityWizardItem } from '../data/hotelData';
+import { PalaceCardEdges } from './PalaceCardEdges';
 
 interface FacilitiesWizardProps {
   onAction: (facility: FacilityWizardItem) => void;
@@ -127,6 +128,7 @@ export const FacilitiesWizard: React.FC<FacilitiesWizardProps> = ({ onAction }) 
           tabIndex={0}
           className={`facility-wizard-card theme-${current.accentTheme} slide-${direction}`}
         >
+          <PalaceCardEdges tone="dark-gold" />
           {/* Left Stage: Multi-Angle Photo Frame */}
           <div className="facility-pov-stage">
             <div className="facility-pov-main">

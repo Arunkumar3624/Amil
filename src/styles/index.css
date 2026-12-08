@@ -13,7 +13,7 @@
   --bg-paper: #fcfaf6;
   --gold: #c89b54;
   --gold-light: #e7cb92;
-  --gold-dark: #976d2e;
+  --gold-dark: #855d22;
   --crimson: #b11e26;
   --text-light: #f4efe6;
   --text-light-muted: rgba(244, 239, 230, 0.74);
@@ -24,7 +24,7 @@
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-num: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -80,10 +80,289 @@ a {
 }
 
 .num {
-  font-family: inherit;
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "lnum" 1, "tnum" 1;
   letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   INDIAN PALACE SEAMS & 4-CORNER GREETING FILIGREE EDGES
+   ========================================================================== */
+.palace-seam {
+  position: relative;
+  width: 100%;
+  height: 136px;
+  overflow-x: clip;
+  overflow-y: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.palace-seam-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.seam-rail-main,
+.seam-rail-thin {
+  stroke-dasharray: 1650;
+  stroke-dashoffset: 1650;
+  transition: stroke-dashoffset 1.35s var(--ease-lux);
+}
+
+.palace-seam.is-visible .seam-rail-main {
+  stroke-dashoffset: 0;
+}
+
+.palace-seam.is-visible .seam-rail-thin {
+  stroke-dashoffset: 0;
+  transition-delay: 0.14s;
+}
+
+.seam-lace-strip {
+  opacity: 0;
+  transition: opacity 0.85s ease 0.35s;
+}
+
+.palace-seam.is-visible .seam-lace-strip {
+  opacity: 1;
+}
+
+.palace-seam-crest-wrap {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.palace-seam-crest {
+  width: min(820px, 98vw);
+  height: 136px;
+  overflow: visible;
+}
+
+.seam-draw-left,
+.seam-draw-right {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  transition: stroke-dashoffset 1.18s var(--ease-lux) 0.16s;
+}
+
+.palace-seam.is-visible .seam-draw-left,
+.palace-seam.is-visible .seam-draw-right {
+  stroke-dashoffset: 0;
+}
+
+.seam-medallion {
+  opacity: 0;
+  transform: scale(0.4) rotate(-18deg);
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 0 rgba(231, 203, 146, 0));
+  transition:
+    opacity 0.65s ease 0.08s,
+    transform 0.95s cubic-bezier(0.34, 1.45, 0.64, 1) 0.08s,
+    filter 0.85s ease 0.25s;
+}
+
+.palace-seam.is-visible .seam-medallion {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  filter: drop-shadow(0 0 14px rgba(212, 175, 106, 0.45));
+  animation: palaceMedallionAura 4.5s ease-in-out 1.2s infinite;
+}
+
+.seam-leaves,
+.seam-bead-1 {
+  opacity: 0;
+  transform: scale(0.5);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.55s ease 0.45s, transform 0.7s var(--ease-lux) 0.45s;
+}
+
+.palace-seam.is-visible .seam-leaves,
+.palace-seam.is-visible .seam-bead-1 {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes palaceMedallionAura {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 175, 106, 0.35)); }
+  50% { filter: drop-shadow(0 0 18px rgba(246, 230, 194, 0.62)); }
+}
+
+/* Detailed 4-Corner Indian Greeting Filigree Frame Overlay */
+.reservation-sheet,
+.facility-wizard-card,
+.suite-detail-sheet,
+.dining-wizard-stage,
+.route-road-stage,
+.dest-card-footer {
+  position: relative;
+}
+
+.palace-card-edges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+  border-radius: inherit;
+}
+
+.palace-edge-corner {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  overflow: visible;
+}
+
+.palace-edge-corner--tl {
+  top: 4px;
+  left: 4px;
+}
+
+.palace-edge-corner--tr {
+  top: 4px;
+  right: 4px;
+  transform: scaleX(-1);
+}
+
+.palace-edge-corner--br {
+  bottom: 4px;
+  right: 4px;
+  transform: scale(-1, -1);
+}
+
+.palace-edge-corner--bl {
+  bottom: 4px;
+  left: 4px;
+  transform: scaleY(-1);
+}
+
+.edge-draw-outer {
+  stroke-width: 2.9;
+  stroke-linecap: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  transition: stroke-dashoffset 0.95s var(--ease-lux);
+}
+
+.edge-draw-inner,
+.edge-draw-scroll {
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  transition: stroke-dashoffset 0.9s var(--ease-lux) 0.16s;
+}
+
+.edge-bloom {
+  opacity: 0;
+  transform: scale(0.45);
+  transform-box: fill-box;
+  transform-origin: top left;
+  transition: opacity 0.6s ease 0.25s, transform 0.75s var(--ease-lux) 0.25s;
+}
+
+.palace-card-edges.is-visible .edge-draw-outer,
+.palace-card-edges.is-visible .edge-draw-inner,
+.palace-card-edges.is-visible .edge-draw-scroll {
+  stroke-dashoffset: 0;
+}
+
+.palace-card-edges.is-visible .edge-bloom {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.palace-card-edges--gold .edge-draw-outer {
+  stroke: #e7cb92;
+}
+
+.palace-card-edges--gold .edge-draw-inner,
+.palace-card-edges--gold .edge-draw-scroll {
+  stroke: rgba(231, 203, 146, 0.85);
+}
+
+.palace-card-edges--gold .edge-fill-primary {
+  fill: #d9b162;
+}
+
+.palace-card-edges--gold .edge-fill-accent,
+.palace-card-edges--gold .edge-pearl {
+  fill: #e7cb92;
+}
+
+.palace-card-edges--gold .edge-leaf-outline {
+  stroke: #08120e;
+  stroke-width: 0.9;
+}
+
+.palace-card-edges--gold .edge-leaf-vein {
+  stroke: #fff3d1;
+  stroke-width: 0.95;
+  stroke-linecap: round;
+}
+
+.palace-card-edges--dark-gold .edge-draw-outer {
+  stroke: #9c6a1c;
+}
+
+.palace-card-edges--dark-gold .edge-draw-inner,
+.palace-card-edges--dark-gold .edge-draw-scroll {
+  stroke: rgba(138, 92, 22, 0.88);
+}
+
+.palace-card-edges--dark-gold .edge-fill-primary {
+  fill: #a57123;
+}
+
+.palace-card-edges--dark-gold .edge-fill-accent,
+.palace-card-edges--dark-gold .edge-pearl {
+  fill: #8d5c14;
+}
+
+.palace-card-edges--dark-gold .edge-leaf-outline {
+  stroke: #5e3c0c;
+  stroke-width: 0.95;
+}
+
+.palace-card-edges--dark-gold .edge-leaf-vein {
+  stroke: #f4d896;
+  stroke-width: 0.95;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seam-rail-main,
+  .seam-rail-thin,
+  .seam-draw-left,
+  .seam-draw-right,
+  .edge-draw-outer,
+  .edge-draw-inner,
+  .edge-draw-scroll {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .seam-medallion,
+  .seam-leaves,
+  .seam-bead-1,
+  .seam-lace-strip,
+  .edge-bloom {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
 }
 
 .container {
@@ -730,14 +1009,14 @@ h1 em, h2 em {
 
 .reservation-sheet {
   position: relative;
-  z-index: 10;
+  z-index: 30;
   margin-top: -3.2rem;
   background: var(--bg-paper);
   color: var(--text-dark);
   border: 1px solid var(--border-dark);
   border-top: 3px solid var(--gold);
   border-radius: var(--radius-lg);
-  padding: 1.55rem 2rem;
+  padding: 1.9rem 2.75rem 2.2rem;
   box-shadow: 0 24px 55px rgba(14, 26, 22, 0.14);
 }
 
@@ -747,7 +1026,7 @@ h1 em, h2 em {
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.15rem;
 }
 
 .res-sheet-head .eyebrow {
@@ -800,6 +1079,200 @@ h1 em, h2 em {
   white-space: nowrap;
 }
 
+/* Custom Luxury Dropdown & Calendar Pickers */
+.lux-picker {
+  position: relative;
+  width: 100%;
+}
+
+.lux-picker-trigger {
+  width: 100%;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  background: #ffffff;
+  border: 1px solid rgba(24, 34, 30, 0.18);
+  color: var(--text-dark);
+  padding: 0.65rem 0.88rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lux-picker-trigger:hover,
+.lux-picker.is-open .lux-picker-trigger {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200, 155, 84, 0.16);
+}
+
+.lux-picker-val {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lux-picker-icon {
+  color: var(--gold-dark);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.lux-picker.is-open .lux-picker-icon {
+  transform: rotate(180deg);
+}
+
+.lux-picker:has(.lux-calendar-pop).is-open .lux-picker-icon {
+  transform: none;
+}
+
+.lux-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 80;
+  background: #0e1a16;
+  color: var(--text-light);
+  border: 1px solid rgba(212, 175, 106, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 22px 48px rgba(7, 15, 12, 0.42);
+  animation: luxPopoverIn 0.24s var(--ease-lux);
+}
+
+@keyframes luxPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lux-select-menu {
+  list-style: none;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 2.5rem));
+  padding: 0.42rem;
+  overflow: hidden;
+}
+
+.lux-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lux-select-item:hover {
+  background: rgba(200, 155, 84, 0.16);
+  color: var(--gold-light);
+}
+
+.lux-select-item.is-selected {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #101b17;
+  font-weight: 700;
+}
+
+.lux-calendar-pop {
+  width: min(292px, calc(100vw - 2.5rem));
+  padding: 0.85rem;
+}
+
+.lux-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(200, 155, 84, 0.2);
+}
+
+.lux-cal-head strong {
+  font-size: 0.9rem;
+  color: var(--gold-light);
+}
+
+.lux-cal-nav {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 106, 0.32);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.lux-cal-nav:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #101b17;
+}
+
+.lux-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+}
+
+.lux-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.22rem;
+}
+
+.lux-cal-day {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-light);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.lux-cal-day:hover:not(:disabled) {
+  background: rgba(200, 155, 84, 0.2);
+  border-color: rgba(212, 175, 106, 0.45);
+  color: var(--gold-light);
+}
+
+.lux-cal-day.is-selected {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #101b17;
+  font-weight: 700;
+}
+
+.lux-cal-day:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
 /* ==========================================================================
    SECTION 2: FIXED HEADER + ARCHITECTURAL OVERLAPPING BENTO WINGS
    ========================================================================== */
@@ -848,7 +1321,6 @@ h1 em, h2 em {
    ========================================================================== */
 .facilities-wizard-section {
   background: var(--bg-ivory);
-  border-bottom: 1px solid var(--border-dark);
 }
 
 .wizard-section-top {
@@ -954,7 +1426,7 @@ h1 em, h2 em {
   border: 1px solid rgba(154, 114, 52, 0.28);
   border-top: 3px solid var(--gold);
   border-radius: var(--radius-lg);
-  padding: 1.85rem;
+  padding: 2.15rem 2.45rem;
   box-shadow: 0 28px 60px rgba(14, 26, 22, 0.09);
 }
 
@@ -1338,7 +1810,7 @@ h1 em, h2 em {
   backdrop-filter: blur(18px);
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-lg);
-  padding: 2.25rem;
+  padding: 2.35rem 2.75rem;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.48);
 }
 
@@ -1593,7 +2065,7 @@ h1 em, h2 em {
   gap: 1.85rem;
   align-items: stretch;
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
+  padding: 2.15rem 2.65rem 2.35rem;
   border: 1px solid rgba(154, 114, 52, 0.28);
   box-shadow: 0 24px 55px rgba(14, 26, 22, 0.12);
 }
@@ -2119,7 +2591,6 @@ h1 em, h2 em {
   background: linear-gradient(180deg, #0d1a15 0%, #09130f 100%);
   color: var(--text-light);
   padding: 5.5rem 0;
-  border-top: 1px solid rgba(200, 155, 84, 0.2);
 }
 
 .route-head-row {
@@ -2159,7 +2630,7 @@ h1 em, h2 em {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.6rem;
-  padding-bottom: 1rem;
+  padding: 0 2.6rem 1rem;
   margin-bottom: 0.5rem;
   border-bottom: 1px solid rgba(200, 155, 84, 0.16);
   font-size: 0.74rem;
@@ -2464,7 +2935,7 @@ h1 em, h2 em {
 
 .route-stage-note {
   margin-top: 0.75rem;
-  padding-top: 0.75rem;
+  padding: 0.75rem 2.6rem 0.25rem;
   border-top: 1px dashed rgba(200, 155, 84, 0.18);
   text-align: center;
   font-size: 0.75rem;
@@ -2482,7 +2953,6 @@ h1 em, h2 em {
    ========================================================================== */
 .collage-showcase-section {
   background: var(--bg-ivory);
-  border-top: 1px solid var(--border-dark);
 }
 
 .dest-wizard-grid {
@@ -2679,7 +3149,7 @@ h1 em, h2 em {
 }
 
 .dest-card-footer {
-  padding: 1rem 1.25rem 1.15rem;
+  padding: 1.15rem 1.5rem 1.4rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -2728,7 +3198,7 @@ h1 em, h2 em {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-top: 0.68rem;
+  padding: 0.75rem 2.4rem 0.35rem;
   border-top: 1px solid rgba(24, 34, 30, 0.1);
 }
 
@@ -2971,7 +3441,6 @@ h1 em, h2 em {
   overflow: hidden;
   background: #07100d;
   padding: 4.5rem 0 2.5rem;
-  border-top: 1px solid rgba(200, 155, 84, 0.26);
 }
 
 .footer-concierge-ribbon {
@@ -4362,6 +4831,33 @@ h1 em, h2 em {
 }
 
 @media (max-width: 768px) {
+  .palace-edge-corner {
+    width: 44px;
+    height: 44px;
+  }
+  .palace-edge-corner--tl {
+    top: 3px;
+    left: 3px;
+  }
+  .palace-edge-corner--tr {
+    top: 3px;
+    right: 3px;
+  }
+  .palace-edge-corner--br {
+    bottom: 3px;
+    right: 3px;
+  }
+  .palace-edge-corner--bl {
+    bottom: 3px;
+    left: 3px;
+  }
+  .palace-seam,
+  .palace-seam-crest {
+    height: 96px;
+  }
+  .palace-seam-crest {
+    width: min(540px, 99vw);
+  }
   .brand-header-svg {
     width: 128px;
     height: 44px;
@@ -4473,12 +4969,15 @@ h1 em, h2 em {
     box-shadow: 0 8px 20px rgba(14, 26, 22, 0.14);
   }
   .facility-wizard-card {
-    padding: 1rem;
+    padding: 1.45rem 1.55rem 1.85rem;
     gap: 0.95rem;
   }
   .dining-wizard-stage {
-    padding: 1.2rem;
+    padding: 1.45rem 1.55rem 1.85rem;
     gap: 1.25rem;
+  }
+  .dest-route-summary {
+    padding: 0.72rem 1.5rem 0.25rem;
   }
   .facility-pov-main {
     height: 185px;
@@ -4615,7 +5114,7 @@ h1 em, h2 em {
   .suite-detail-sheet,
   .suite-overlap-row.is-reversed .suite-detail-sheet {
     margin: -1.75rem 0.45rem 0;
-    padding: 1.45rem;
+    padding: 1.55rem 1.7rem 1.9rem;
   }
 
   /* Compact two-column inputs inside reservation popup on mobile */

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 import { SAFFRON_WIZARD_SLIDES } from '../data/hotelData';
+import { PalaceCardEdges } from './PalaceCardEdges';
 
 export const SaffronDiningWizard: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
@@ -104,6 +105,9 @@ export const SaffronDiningWizard: React.FC = () => {
           tabIndex={0}
           className={`dining-wizard-stage ${slide.themeClass} ${slide.animClass}`}
         >
+          <PalaceCardEdges
+            tone={slide.themeClass === 'slide-theme-chettinad' ? 'gold' : 'dark-gold'}
+          />
           <div className="dining-stage-media">
             <img src={slide.heroImage} alt={slide.title} />
             <div className="dining-media-caption">

@@ -24,6 +24,10 @@ import { LocationsRoadMap } from './components/LocationsRoadMap';
 import { FacilitiesWizard } from './components/FacilitiesWizard';
 import { SaffronDiningWizard } from './components/SaffronDiningWizard';
 import { ExploreCollageSection } from './components/ExploreCollageSection';
+import { PalaceDivider } from './components/PalaceDivider';
+import { PalaceCardEdges } from './components/PalaceCardEdges';
+import { LuxurySelect } from './components/LuxurySelect';
+import { LuxuryDatePicker } from './components/LuxuryDatePicker';
 
 const RoomVirtualTour = lazy(() =>
   import('./components/virtual-tour/RoomVirtualTour').then((module) => ({
@@ -342,6 +346,7 @@ export const App: React.FC = () => {
       <section className="reservation-overlap-band" aria-label="Quick Room Booking">
         <div className="container">
           <div className="reservation-sheet reveal-sheet">
+            <PalaceCardEdges tone="dark-gold" />
             <div className="res-sheet-head">
               <div>
                 <span className="eyebrow dark">Direct Reservations</span>
@@ -355,60 +360,56 @@ export const App: React.FC = () => {
             <form className="res-bar-form" onSubmit={handleQuickBookingSubmit}>
               <div className="res-field">
                 <label htmlFor="checkin-date">Check-In</label>
-                <input
+                <LuxuryDatePicker
                   id="checkin-date"
-                  className="num"
-                  type="date"
                   value={checkIn}
                   min={formatISO(today)}
-                  onChange={(e) => {
-                    const nextIn = e.target.value;
+                  onChange={(nextIn) => {
                     setCheckIn(nextIn);
                     if (checkOut <= nextIn) {
                       setCheckOut(addDaysISO(nextIn, 1));
                     }
                   }}
-                  required
+                  ariaLabel="Check-In Date"
                 />
               </div>
               <div className="res-field">
                 <label htmlFor="checkout-date">Check-Out</label>
-                <input
+                <LuxuryDatePicker
                   id="checkout-date"
-                  className="num"
-                  type="date"
                   value={checkOut}
                   min={addDaysISO(checkIn, 1)}
-                  onChange={(e) => setCheckOut(e.target.value)}
-                  required
+                  onChange={(val) => setCheckOut(val)}
+                  ariaLabel="Check-Out Date"
                 />
               </div>
               <div className="res-field">
                 <label htmlFor="room-select">Room Type</label>
-                <select
+                <LuxurySelect
                   id="room-select"
                   value={selectedRoomId}
-                  onChange={(e) => setSelectedRoomId(e.target.value)}
-                >
-                  {rooms.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.name} — ₹{r.pricePerNight.toLocaleString('en-IN')}+
-                    </option>
-                  ))}
-                </select>
+                  onChange={(val) => setSelectedRoomId(val)}
+                  ariaLabel="Room Type"
+                  options={rooms.map((r) => ({
+                    value: r.id,
+                    label: `${r.name} — ₹${r.pricePerNight.toLocaleString('en-IN')}+`,
+                  }))}
+                />
               </div>
               <div className="res-field">
                 <label htmlFor="guest-count">Guests</label>
-                <select
+                <LuxurySelect
                   id="guest-count"
                   value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
-                >
-                  <option value="1 Adult">1 Adult</option>
-                  <option value="2 Adults">2 Adults</option>
-                  <option value="2 Adults, 1 Child">2 Adults, 1 Child</option>
-                  <option value="Family (4+)">Family (4+)</option>
-                </select>
+                  onChange={(val) => setGuests(val)}
+                  ariaLabel="Guests"
+                  options={[
+                    { value: '1 Adult', label: '1 Adult' },
+                    { value: '2 Adults', label: '2 Adults' },
+                    { value: '2 Adults, 1 Child', label: '2 Adults, 1 Child' },
+                    { value: 'Family (4+)', label: 'Family (4+)' },
+                  ]}
+                />
               </div>
               <button type="submit" className="btn-gold res-submit-btn">
                 Book Now
@@ -420,6 +421,8 @@ export const App: React.FC = () => {
 
       {/* Section 2: 6 Facilities Interactive Wizard (Multi-POV Showcase) */}
       <FacilitiesWizard onAction={handleFacilityAction} />
+
+      <PalaceDivider variant="diamond-crest" from="ivory" to="dark" />
 
       {/* Section 3: Rooms — Overlapping Visual & Spec Sheets */}
       <section id="suites" className="section section-dark">
@@ -447,6 +450,7 @@ export const App: React.FC = () => {
                   </div>
 
                   <div className="suite-detail-sheet">
+                    <PalaceCardEdges tone="gold" />
                     <div className="suite-sheet-top suite-sheet-top-clean">
                       <h3>{room.name}</h3>
                       <div className="suite-rate">
@@ -512,14 +516,21 @@ export const App: React.FC = () => {
         </div>
       </section>
 
+      <PalaceDivider variant="crown-crest" from="dark" to="ivory" />
+
       {/* Section 4: Animated Saffron Dining, Amil Bakery, Kings Bar, Banquet & Pool Wizard */}
       <SaffronDiningWizard />
+
+      <PalaceDivider variant="diamond-crest" from="ivory" to="map-dark" />
 
       {/* Section 5: Interactive NH-744 Highway Road Map & Hotel Amil Popups */}
       <LocationsRoadMap onLaunch3D={() => setTourRoomId('deluxe-balcony')} />
 
+      <PalaceDivider variant="crown-crest" from="footer-dark" to="ivory" />
+
       {/* Section 6: Multi-Photo Story Frames — Hotel Amil, Bakery & Nearby Hotspots */}
       <ExploreCollageSection />
+      <PalaceDivider variant="tapered-rule" from="ivory" to="footer-dark" />
       </main>
 
       {/* Architectural Luxury Footer */}
