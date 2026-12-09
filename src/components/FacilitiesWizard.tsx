@@ -179,7 +179,11 @@ export const FacilitiesWizard: React.FC<FacilitiesWizardProps> = ({ onAction }) 
             </ul>
 
             <div className="fac-footer-actions">
-              <button type="button" className="btn-gold btn-sm" onClick={() => onAction(current)}>
+              <button
+                type="button"
+                className={`${current.actionType === 'banquet' ? 'btn-coral' : 'btn-gold'} btn-sm`}
+                onClick={() => onAction(current)}
+              >
                 <span>{current.actionLabel}</span>
                 <ArrowRight size={15} />
               </button>

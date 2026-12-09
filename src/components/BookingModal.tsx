@@ -226,7 +226,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ draft, onClose }) =>
               </div>
             )}
 
-            <button type="submit" className="btn-gold btn-full">
+            <button type="submit" className="btn-coral btn-full">
               Continue to Book
             </button>
           </form>
@@ -245,7 +245,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ draft, onClose }) =>
             </p>
             <div className="success-actions">
               <a
-                className="btn-gold"
+                className="btn-coral"
                 href={`mailto:${HOTEL_CONTACT.emailReservations}?subject=${subject}&body=${body}`}
               >
                 Send via Email

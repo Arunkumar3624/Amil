@@ -226,62 +226,71 @@ export const App: React.FC = () => {
             <a href="#hero" className="brand-lockup" aria-label="Hotel Amil Home">
               <HotelAmilLogo variant="compact" tone="gold" className="brand-header-svg" />
             </a>
-            <div className="nav-loc-chip hide-md">
-              <MapPin size={12} />
+            <span className="nav-brand-sep hide-md" aria-hidden="true" />
+            <div className="nav-loc-editorial hide-md">
+              <MapPin size={12} aria-hidden="true" />
               <span>Rajapalayam · NH-744</span>
             </div>
           </div>
 
           <nav
             id="primary-nav"
-            className={`nav-links nav-links-pill ${mobileNavOpen ? 'open' : ''}`}
+            className={`nav-links nav-links-luxury ${mobileNavOpen ? 'open' : ''}`}
             aria-label="Primary Navigation"
           >
-            <div className="mobile-nav-head">
-              <span>Quick Menu</span>
-              <span className="num">NH-744 · 24 Hr Desk</span>
-            </div>
-
             <a href="#facilities" onClick={() => setMobileNavOpen(false)}>
-              <span>Facilities</span>
-              <ChevronRight size={16} className="mobile-nav-chevron" aria-hidden="true" />
+              Facilities
             </a>
             <a href="#suites" onClick={() => setMobileNavOpen(false)}>
-              <span>Rooms</span>
-              <ChevronRight size={16} className="mobile-nav-chevron" aria-hidden="true" />
+              Rooms
             </a>
             <a href="#dining" onClick={() => setMobileNavOpen(false)}>
-              <span>Dining &amp; Bar</span>
-              <ChevronRight size={16} className="mobile-nav-chevron" aria-hidden="true" />
+              Dining &amp; Bar
             </a>
             <a href="#explore" onClick={() => setMobileNavOpen(false)}>
-              <span>Road Map</span>
-              <ChevronRight size={16} className="mobile-nav-chevron" aria-hidden="true" />
+              Road Map
             </a>
             <a href="#destinations" onClick={() => setMobileNavOpen(false)}>
-              <span>Hotspots</span>
-              <ChevronRight size={16} className="mobile-nav-chevron" aria-hidden="true" />
+              Hotspots
             </a>
 
             <div className="mobile-nav-footer">
-              <p className="mobile-nav-address">
-                <MapPin size={13} aria-hidden="true" />
-                <span>259-A Madurai – Tenkasi Main Rd, Rajapalayam</span>
-              </p>
-              <div className="mobile-nav-ctas mobile-nav-ctas-single">
+              <div className="mobile-nav-ctas">
                 <a
                   href={`tel:${HOTEL_CONTACT.phoneDesk.replace(/\s+/g, '')}`}
                   className="btn-outline btn-sm"
                   onClick={() => setMobileNavOpen(false)}
                 >
                   <Phone size={14} />
-                  <span>Call Front Desk</span>
+                  <span>Call Desk</span>
                 </a>
+                <button
+                  type="button"
+                  className="btn-coral btn-sm"
+                  onClick={() => {
+                    setMobileNavOpen(false);
+                    const room = rooms.find((r) => r.id === selectedRoomId) ?? rooms[0];
+                    openBookingForRoom(room);
+                  }}
+                >
+                  Book Stay
+                </button>
               </div>
             </div>
           </nav>
 
           <div className="nav-actions">
+            <button
+              type="button"
+              className="btn-coral btn-sm nav-book-btn"
+              onClick={() => {
+                setMobileNavOpen(false);
+                const room = rooms.find((r) => r.id === selectedRoomId) ?? rooms[0];
+                openBookingForRoom(room);
+              }}
+            >
+              Book Stay
+            </button>
             <button
               type="button"
               className={`mobile-menu-btn ${mobileNavOpen ? 'is-open' : ''}`}
@@ -411,7 +420,7 @@ export const App: React.FC = () => {
                   ]}
                 />
               </div>
-              <button type="submit" className="btn-gold res-submit-btn">
+              <button type="submit" className="btn-coral res-submit-btn">
                 Book Now
               </button>
             </form>
@@ -422,7 +431,7 @@ export const App: React.FC = () => {
       {/* Section 2: 6 Facilities Interactive Wizard (Multi-POV Showcase) */}
       <FacilitiesWizard onAction={handleFacilityAction} />
 
-      <PalaceDivider variant="diamond-crest" from="ivory" to="dark" />
+      <PalaceDivider variant="diamond-crest" palette="teak-gold" from="ivory" to="dark" />
 
       {/* Section 3: Rooms — Overlapping Visual & Spec Sheets */}
       <section id="suites" className="section section-dark">
@@ -502,7 +511,7 @@ export const App: React.FC = () => {
                       </button>
                       <button
                         type="button"
-                        className="btn-outline btn-sm"
+                        className="btn-coral btn-sm"
                         onClick={() => openBookingForRoom(room)}
                       >
                         Book Room
@@ -516,21 +525,21 @@ export const App: React.FC = () => {
         </div>
       </section>
 
-      <PalaceDivider variant="crown-crest" from="dark" to="ivory" />
+      <PalaceDivider variant="crown-crest" palette="emerald-gold" from="dark" to="ivory" />
 
       {/* Section 4: Animated Saffron Dining, Amil Bakery, Kings Bar, Banquet & Pool Wizard */}
       <SaffronDiningWizard />
 
-      <PalaceDivider variant="diamond-crest" from="ivory" to="map-dark" />
+      <PalaceDivider variant="diamond-crest" palette="teak-gold" from="ivory" to="map-dark" />
 
       {/* Section 5: Interactive NH-744 Highway Road Map & Hotel Amil Popups */}
       <LocationsRoadMap onLaunch3D={() => setTourRoomId('deluxe-balcony')} />
 
-      <PalaceDivider variant="crown-crest" from="footer-dark" to="ivory" />
+      <PalaceDivider variant="crown-crest" palette="emerald-gold" from="footer-dark" to="ivory" />
 
       {/* Section 6: Multi-Photo Story Frames — Hotel Amil, Bakery & Nearby Hotspots */}
       <ExploreCollageSection />
-      <PalaceDivider variant="tapered-rule" from="ivory" to="footer-dark" />
+      <PalaceDivider variant="tapered-rule" palette="teak-gold" from="ivory" to="footer-dark" />
       </main>
 
       {/* Architectural Luxury Footer */}

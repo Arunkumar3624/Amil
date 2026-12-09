@@ -109,7 +109,7 @@ export const RoomVirtualTour: React.FC<RoomVirtualTourProps> = ({
           </div>
           <button
             type="button"
-            className="btn-gold btn-sm"
+            className="btn-coral btn-sm"
             onClick={() => onReserveRoom(room)}
           >
             Book This Room

@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 export type PalaceDividerVariant = 'diamond-crest' | 'crown-crest' | 'tapered-rule';
+export type PalaceDividerPalette = 'teak-gold' | 'emerald-gold';
 export type PalaceSurface = 'ivory' | 'dark' | 'map-dark' | 'footer-dark';
 
 interface PalaceDividerProps {
   variant?: PalaceDividerVariant;
+  palette?: PalaceDividerPalette;
   from?: PalaceSurface;
   to?: PalaceSurface;
   className?: string;
@@ -31,7 +33,7 @@ interface LeafSpec {
 }
 
 const SCULPTED_LEAVES: LeafSpec[] = [
-  // Primary flanking upper mango leaves (with crisp midrib & side rib engravings)
+  // Primary upper inner mango leaves flanking the center star crest
   {
     d: 'M356,48 C338,23 306,25 298,46 C318,44 337,47 356,48 Z',
     veinD: 'M352,47 C334,35 316,35 301,45',
@@ -47,44 +49,45 @@ const SCULPTED_LEAVES: LeafSpec[] = [
     d: 'M256,50 C240,27 212,29 205,47 C222,45 239,48 256,50 Z',
     veinD: 'M252,49 C236,37 221,37 208,46',
     sideVeinsD: 'M238,41 L232,35 M226,39 L220,34',
-    opacity: 0.96,
+    opacity: 0.97,
   },
   {
     d: 'M564,50 C580,27 608,29 615,47 C598,45 581,48 564,50 Z',
     veinD: 'M568,49 C584,37 599,37 612,46',
     sideVeinsD: 'M582,41 L588,35 M594,39 L600,34',
-    opacity: 0.96,
+    opacity: 0.97,
   },
   // Outer tapered vine leaves
   {
     d: 'M146,52 C129,31 104,34 99,49 C115,47 130,50 146,52 Z',
     veinD: 'M142,51 C127,40 114,40 102,48',
     sideVeinsD: 'M128,43 L123,37 M117,42 L111,38',
-    opacity: 0.92,
+    opacity: 0.94,
   },
   {
     d: 'M674,52 C691,31 716,34 721,49 C705,47 690,50 674,52 Z',
     veinD: 'M678,51 C693,40 706,40 718,48',
     sideVeinsD: 'M692,43 L697,37 M703,42 L709,38',
-    opacity: 0.92,
+    opacity: 0.94,
   },
   // Lower counter-balanced teardrop leaves
   {
     d: 'M346,90 C330,105 308,103 305,88 C318,90 331,89 346,90 Z',
     veinD: 'M342,90 C328,96 316,96 307,89',
     sideVeinsD: 'M329,94 L323,99 M319,93 L314,97',
-    opacity: 0.9,
+    opacity: 0.94,
   },
   {
     d: 'M474,90 C490,105 512,103 515,88 C502,90 489,89 474,90 Z',
     veinD: 'M478,90 C492,96 504,96 513,89',
     sideVeinsD: 'M491,94 L497,99 M501,93 L506,97',
-    opacity: 0.9,
+    opacity: 0.94,
   },
 ];
 
 export const PalaceDivider: React.FC<PalaceDividerProps> = ({
   variant = 'diamond-crest',
+  palette = 'teak-gold',
   from = 'ivory',
   to = 'dark',
   className = '',
@@ -130,7 +133,7 @@ export const PalaceDivider: React.FC<PalaceDividerProps> = ({
       const x = Number((i * dx).toFixed(2));
       const y = Number(archY(x).toFixed(2));
       mainPts.push(`${i === 0 ? 'M' : 'L'}${x},${y}`);
-      upperPts.push(`${i === 0 ? 'M' : 'L'}${x},${(y - 8).toFixed(2)}`);
+      upperPts.push(`${i === 0 ? 'M' : 'L'}${x},${(y - 8.5).toFixed(2)}`);
 
       if (i < steps) {
         const nx = Number(((i + 1) * dx).toFixed(2));
@@ -143,10 +146,17 @@ export const PalaceDivider: React.FC<PalaceDividerProps> = ({
           bx: mx,
           by: Number((my + 10.5).toFixed(2)),
           topBx: mx,
-          topBy: Number((my - 4).toFixed(2)),
+          topBy: Number((my - 4.25).toFixed(2)),
         });
       }
     }
+
+    // Closed arch ribbon band between upper rail (y - 8.5) and lower rail (y)
+    const ribbonBandPath = `${upperPts.join(' ')} ${mainPts
+      .slice()
+      .reverse()
+      .map((p) => 'L' + p.slice(1))
+      .join(' ')} Z`;
 
     const topSilhouettePath = `M0,0 H1440 L1440,${archY(1440).toFixed(2)} ${mainPts
       .slice()
@@ -156,6 +166,7 @@ export const PalaceDivider: React.FC<PalaceDividerProps> = ({
 
     return {
       topSilhouettePath,
+      ribbonBandPath,
       mainRailPath: mainPts.join(' '),
       upperRailPath: upperPts.join(' '),
       scallops,
@@ -164,169 +175,260 @@ export const PalaceDivider: React.FC<PalaceDividerProps> = ({
 
   const topColor = SURFACE_HEX[from];
   const bottomColor = SURFACE_HEX[to];
-  const uid = `${variant}-${from}-${to}`;
+  const uid = `${variant}-${palette}-${from}-${to}`;
   const railGradId = `palace-rail-${uid}`;
-  const vineGradId = `palace-vine-${uid}`;
+  const bandGradId = `palace-band-${uid}`;
+  const vineGoldId = `palace-vine-gold-${uid}`;
+  const vineTeakId = `palace-vine-teak-${uid}`;
   const leafGradId = `palace-leaf-${uid}`;
   const coreGradId = `palace-core-${uid}`;
 
-  // Compact medallion radius kept clean (no oversized circle) with intricate internal engraving
-  const haloRays = Array.from({ length: 16 }, (_, idx) => (idx * 360) / 16);
+  const isTeak = palette === 'teak-gold';
+  const facetDarkFill = isTeak ? '#5a2a0d' : '#0f3623';
+  const studHighlight = '#efd18a';
+
   const cardinalAngles = [0, 90, 180, 270];
   const diagAngles = [45, 135, 225, 315];
 
   return (
     <div
       ref={ref}
-      className={`palace-seam palace-seam--${variant} ${visible ? 'is-visible' : ''} ${className}`.trim()}
+      className={`palace-seam palace-seam--${variant} palace-seam--${palette} ${visible ? 'is-visible' : ''} ${className}`.trim()}
       style={{ backgroundColor: bottomColor }}
       aria-hidden="true"
     >
-      {/* Layer 1: Full-Bleed Sculpted Palace Arch Silhouette + Contour-Following Toran Scallops */}
-      <svg
-        viewBox="0 0 1440 136"
-        preserveAspectRatio="none"
-        className="palace-seam-bg"
-      >
+      {/* Layer 1: Sculpted Palace Arch Silhouette + Dual-Tone Studded Band + Toran Scallops */}
+      <svg viewBox="0 0 1440 136" preserveAspectRatio="none" className="palace-seam-bg">
         <defs>
-          {/* High-contrast antique gold rail that stays crisp on both Ivory and Dark surfaces */}
           <linearGradient id={railGradId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#9d6d24" />
-            <stop offset="28%" stopColor="#c89643" />
-            <stop offset="50%" stopColor="#dfb96d" />
-            <stop offset="72%" stopColor="#c89643" />
-            <stop offset="100%" stopColor="#9d6d24" />
+            <stop offset="0%" stopColor="#9f6f24" />
+            <stop offset="28%" stopColor="#d4a34c" />
+            <stop offset="50%" stopColor="#f2d68f" />
+            <stop offset="72%" stopColor="#d4a34c" />
+            <stop offset="100%" stopColor="#9f6f24" />
+          </linearGradient>
+
+          <linearGradient id={bandGradId} x1="0%" y1="0%" x2="100%" y2="0%">
+            {isTeak ? (
+              <>
+                <stop offset="0%" stopColor="#421d08" />
+                <stop offset="50%" stopColor="#6a3412" />
+                <stop offset="100%" stopColor="#421d08" />
+              </>
+            ) : (
+              <>
+                <stop offset="0%" stopColor="#071a12" />
+                <stop offset="50%" stopColor="#123a29" />
+                <stop offset="100%" stopColor="#071a12" />
+              </>
+            )}
           </linearGradient>
         </defs>
 
+        {/* Top section surface silhouette */}
         <path d={geometry.topSilhouettePath} fill={topColor} />
 
+        {/* Teakwood or Royal Emerald Border Ribbon Band along the contour */}
+        <path d={geometry.ribbonBandPath} fill={`url(#${bandGradId})`} />
+
+        {/* Upper Gold Band Rim */}
         <path
           d={geometry.upperRailPath}
           fill="none"
           stroke={`url(#${railGradId})`}
-          strokeWidth="1.5"
-          strokeOpacity="0.92"
+          strokeWidth="1.9"
           className="seam-rail-thin"
         />
 
+        {/* Lower Toran Scalloped Lace + Center Band Studs */}
         <g className="seam-lace-strip">
           {geometry.scallops.map((s, idx) => (
             <React.Fragment key={idx}>
               <path
                 d={s.d}
                 fill="none"
-                stroke="#b88433"
-                strokeWidth="1.65"
-                strokeOpacity="0.9"
+                stroke="#bf8b37"
+                strokeWidth="1.55"
+                strokeOpacity="0.92"
               />
-              <circle cx={s.bx} cy={s.by} r="2" fill="#d9b263" />
-              <circle cx={s.topBx} cy={s.topBy} r="1.4" fill="#8e5f1a" />
+              <circle cx={s.bx} cy={s.by} r="1.95" fill={studHighlight} />
+              <circle
+                cx={s.topBx}
+                cy={s.topBy}
+                r="1.55"
+                fill={studHighlight}
+                stroke={isTeak ? '#381605' : '#05110b'}
+                strokeWidth="0.45"
+              />
             </React.Fragment>
           ))}
         </g>
 
+        {/* Main Lower Gold Band Rim */}
         <path
           d={geometry.mainRailPath}
           fill="none"
           stroke={`url(#${railGradId})`}
-          strokeWidth="3.2"
+          strokeWidth="2.8"
           className="seam-rail-main"
         />
       </svg>
 
-      {/* Layer 2: High-Contrast Carved Leaves + Deeply Engraved Center Medallion (compact diameter) */}
+      {/* Layer 2: Intertwined Gold & Teakwood Scroll Vines, Carved Leaves, and Two-Tone Star Crest */}
       <div className="palace-seam-crest-wrap">
         <svg viewBox="0 0 820 136" fill="none" className="palace-seam-crest">
           <defs>
-            {/* Deepened bronze-gold tones so elements NEVER wash out on Ivory backgrounds */}
-            <linearGradient id={vineGradId} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#d9b162" />
-              <stop offset="50%" stopColor="#b5802e" />
-              <stop offset="100%" stopColor="#7b5012" />
+            {/* Primary Bright Antique Gold Vine */}
+            <linearGradient id={vineGoldId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#f3d896" />
+              <stop offset="52%" stopColor="#cfa04b" />
+              <stop offset="100%" stopColor="#946218" />
             </linearGradient>
+
+            {/* Intertwined Warm Teakwood Vine */}
+            <linearGradient id={vineTeakId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#894a1d" />
+              <stop offset="55%" stopColor="#63300d" />
+              <stop offset="100%" stopColor="#431d06" />
+            </linearGradient>
+
+            {/* Carved Leaf Fill: Teakwood vs. Royal Emerald */}
             <linearGradient id={leafGradId} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#cc9a45" />
-              <stop offset="58%" stopColor="#9c6b1f" />
-              <stop offset="100%" stopColor="#6c450d" />
+              {isTeak ? (
+                <>
+                  <stop offset="0%" stopColor="#8c4c1f" />
+                  <stop offset="55%" stopColor="#66320e" />
+                  <stop offset="100%" stopColor="#461f06" />
+                </>
+              ) : (
+                <>
+                  <stop offset="0%" stopColor="#246947" />
+                  <stop offset="55%" stopColor="#154930" />
+                  <stop offset="100%" stopColor="#0a291a" />
+                </>
+              )}
             </linearGradient>
+
+            {/* Bright Engraved Gold Crest Highlight */}
             <linearGradient id={coreGradId} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#f3d999" />
-              <stop offset="50%" stopColor="#d1a04d" />
-              <stop offset="100%" stopColor="#8d5d18" />
+              <stop offset="0%" stopColor="#fae7b5" />
+              <stop offset="52%" stopColor="#d5a44f" />
+              <stop offset="100%" stopColor="#915f17" />
             </linearGradient>
           </defs>
 
-          {/* Sweeping Double Mango-Paisley Scroll Vines */}
+          {/* Upper Sweeping Branches — Mixed Gold (primary) & Teakwood (shadow-braid) */}
           <path
             d="M366,68 C334,28 282,28 244,54 C208,78 168,42 126,56 C86,70 46,44 12,48"
-            stroke={`url(#${vineGradId})`}
-            strokeWidth="2.8"
+            stroke={`url(#${vineTeakId})`}
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            className="seam-draw-left"
+          />
+          <path
+            d="M366,68 C334,28 282,28 244,54 C208,78 168,42 126,56 C86,70 46,44 12,48"
+            stroke={`url(#${vineGoldId})`}
+            strokeWidth="2.1"
             strokeLinecap="round"
             className="seam-draw-left"
           />
           <path
             d="M454,68 C486,28 538,28 576,54 C612,78 652,42 694,56 C734,70 774,44 808,48"
-            stroke={`url(#${vineGradId})`}
-            strokeWidth="2.8"
+            stroke={`url(#${vineTeakId})`}
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            className="seam-draw-right"
+          />
+          <path
+            d="M454,68 C486,28 538,28 576,54 C612,78 652,42 694,56 C734,70 774,44 808,48"
+            stroke={`url(#${vineGoldId})`}
+            strokeWidth="2.1"
             strokeLinecap="round"
             className="seam-draw-right"
           />
 
-          {/* Lower Counter-Sweeping Filigree Ribbons */}
+          {/* Lower Intertwined Teakwood & Gold Counter-Ribbons */}
           <path
             d="M362,74 C336,104 286,100 278,72 C272,52 294,42 308,52 C317,59 310,70 300,67"
-            stroke={`url(#${vineGradId})`}
-            strokeWidth="2.1"
+            stroke="#cfa04b"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            className="seam-draw-left"
+          />
+          <path
+            d="M362,74 C336,104 286,100 278,72 C272,52 294,42 308,52 C317,59 310,70 300,67"
+            stroke={`url(#${vineTeakId})`}
+            strokeWidth="1.75"
             strokeLinecap="round"
             className="seam-draw-left"
           />
           <path
             d="M458,74 C484,104 534,100 542,72 C548,52 526,42 512,52 C503,59 510,70 520,67"
-            stroke={`url(#${vineGradId})`}
-            strokeWidth="2.1"
+            stroke="#cfa04b"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            className="seam-draw-right"
+          />
+          <path
+            d="M458,74 C484,104 534,100 542,72 C548,52 526,42 512,52 C503,59 510,70 520,67"
+            stroke={`url(#${vineTeakId})`}
+            strokeWidth="1.75"
             strokeLinecap="round"
             className="seam-draw-right"
           />
 
-          {/* Outer Spiral Curls */}
+          {/* Outer Spiral Curls (Teakwood Ribbon + Gold Rim) */}
           <path
             d="M224,60 C198,88 162,82 154,62 C148,48 164,40 174,49"
-            stroke={`url(#${vineGradId})`}
-            strokeWidth="1.8"
+            stroke={`url(#${vineTeakId})`}
+            strokeWidth="3"
+            strokeLinecap="round"
+            className="seam-draw-left"
+          />
+          <path
+            d="M224,60 C198,88 162,82 154,62 C148,48 164,40 174,49"
+            stroke={`url(#${vineGoldId})`}
+            strokeWidth="1.3"
             strokeLinecap="round"
             className="seam-draw-left"
           />
           <path
             d="M596,60 C622,88 658,82 666,62 C672,48 656,40 646,49"
-            stroke={`url(#${vineGradId})`}
-            strokeWidth="1.8"
+            stroke={`url(#${vineTeakId})`}
+            strokeWidth="3"
+            strokeLinecap="round"
+            className="seam-draw-right"
+          />
+          <path
+            d="M596,60 C622,88 658,82 666,62 C672,48 656,40 646,49"
+            stroke={`url(#${vineGoldId})`}
+            strokeWidth="1.3"
             strokeLinecap="round"
             className="seam-draw-right"
           />
 
-          {/* Sculpted Leaves with Crisp Carved Midrib & Side Vein Engravings */}
+          {/* Carved Teakwood or Emerald Mango Leaves with Gold Border & Ribbing */}
           <g className="seam-leaves">
             {SCULPTED_LEAVES.map((leaf, idx) => (
               <g key={idx} opacity={leaf.opacity ?? 1}>
                 <path
                   d={leaf.d}
                   fill={`url(#${leafGradId})`}
-                  stroke="#5e3c0c"
-                  strokeWidth="1.1"
+                  stroke="#e5bd6c"
+                  strokeWidth="1.25"
                   strokeLinejoin="round"
                 />
                 <path
                   d={leaf.veinD}
-                  stroke="#f4d896"
+                  stroke="#f5dc9f"
                   strokeWidth="1.05"
                   strokeLinecap="round"
-                  opacity="0.88"
+                  opacity="0.9"
                 />
                 <path
                   d={leaf.sideVeinsD}
-                  stroke="#5e3c0c"
-                  strokeWidth="0.9"
+                  stroke="#e5bd6c"
+                  strokeWidth="0.85"
                   strokeLinecap="round"
                   opacity="0.72"
                 />
@@ -334,185 +436,155 @@ export const PalaceDivider: React.FC<PalaceDividerProps> = ({
             ))}
           </g>
 
-          {/* Graduated Antique Gold Beads Along Vines */}
+          {/* Flanking Gold & Teakwood Scroll Studs */}
           <g className="seam-bead-1">
-            <circle cx="350" cy="68" r="3.6" fill="#d9b162" stroke="#5e3c0c" strokeWidth="0.8" />
-            <circle cx="470" cy="68" r="3.6" fill="#d9b162" stroke="#5e3c0c" strokeWidth="0.8" />
-            <circle cx="204" cy="62" r="3.3" fill="#c89643" stroke="#5e3c0c" strokeWidth="0.7" />
-            <circle cx="616" cy="62" r="3.3" fill="#c89643" stroke="#5e3c0c" strokeWidth="0.7" />
-            <circle cx="88" cy="54" r="2.8" fill="#a87628" />
-            <circle cx="732" cy="54" r="2.8" fill="#a87628" />
+            <circle cx="350" cy="68" r="3.4" fill="#efd18a" stroke="#4c2308" strokeWidth="1" />
+            <circle cx="470" cy="68" r="3.4" fill="#efd18a" stroke="#4c2308" strokeWidth="1" />
+            <circle cx="204" cy="62" r="3" fill="#cfa04b" stroke="#4c2308" strokeWidth="0.9" />
+            <circle cx="616" cy="62" r="3" fill="#cfa04b" stroke="#4c2308" strokeWidth="0.9" />
+            <circle cx="88" cy="54" r="2.5" fill="#d8aa54" stroke="#4c2308" strokeWidth="0.7" />
+            <circle cx="732" cy="54" r="2.5" fill="#d8aa54" stroke="#4c2308" strokeWidth="0.7" />
           </g>
 
-          {/* Centered Medallion Heart — Compact Circle (r=34) + Deeply Detailed Petals & Faceted Diamond */}
+          {/* Center Star / Lotus Crests Matched to the Uploaded Faceted 8-Point Star Style */}
           {variant === 'diamond-crest' && (
             <g className="seam-medallion">
-              {/* Outer Ring Kept Compact (r=34) with Perimeter Pearl Corona */}
-              <circle cx="410" cy="68" r="34" fill={bottomColor} stroke={`url(#${coreGradId})`} strokeWidth="2.4" />
-              {haloRays.map((deg) => (
-                <circle
-                  key={deg}
-                  cx="410"
-                  cy="31"
-                  r="1.6"
-                  fill="#d9b162"
-                  transform={`rotate(${deg} 410 68)`}
-                />
-              ))}
-              <circle cx="410" cy="68" r="28" stroke="#c89643" strokeWidth="1" strokeDasharray="2 2.4" />
+              {/* Subtle inlaid halo ring behind compass rays */}
+              <circle
+                cx="410"
+                cy="68"
+                r="24"
+                fill={facetDarkFill}
+                stroke="#cfa04b"
+                strokeWidth="1.35"
+              />
 
-              {/* 4 Diagonal Fine Carved Petals (engraved inner vein + dark outline) */}
+              {/* 4 Diagonal Split Compass Points */}
               {diagAngles.map((deg) => (
                 <g key={deg} transform={`rotate(${deg} 410 68)`}>
-                  <path
-                    d="M410,43 C416,52 416,59 410,68 C404,59 404,52 410,43 Z"
-                    fill="#b88433"
-                    stroke="#09130f"
-                    strokeWidth="0.9"
-                  />
-                  <line x1="410" y1="47" x2="410" y2="63" stroke="#f7e3b0" strokeWidth="0.9" />
+                  <path d="M410,36 L418,57 L410,68 Z" fill={`url(#${coreGradId})`} stroke="#e7c67d" strokeWidth="0.6" />
+                  <path d="M410,36 L402,57 L410,68 Z" fill={facetDarkFill} stroke="#cfa04b" strokeWidth="0.6" />
                 </g>
               ))}
 
-              {/* 4 Cardinal Rich Engraved Lotus Petals */}
+              {/* 4 Primary Cardinal Faceted Star Points (tall crisp north/south/east/west) */}
               {cardinalAngles.map((deg) => (
                 <g key={deg} transform={`rotate(${deg} 410 68)`}>
                   <path
-                    d="M410,39 C418,50 417,59 410,68 C403,59 402,50 410,39 Z"
+                    d="M410,27 L420,57 L410,68 Z"
                     fill={`url(#${coreGradId})`}
-                    stroke="#09130f"
-                    strokeWidth="1"
+                    stroke="#fae7b5"
+                    strokeWidth="0.7"
+                    strokeLinejoin="round"
                   />
-                  {/* Inner teardrop filigree engraving + central petal spine */}
                   <path
-                    d="M410,45 C414,52 413,58 410,63 C407,58 406,52 410,45 Z"
-                    fill="none"
-                    stroke="#4b3009"
-                    strokeWidth="0.85"
+                    d="M410,27 L400,57 L410,68 Z"
+                    fill={facetDarkFill}
+                    stroke="#cfa04b"
+                    strokeWidth="0.7"
+                    strokeLinejoin="round"
                   />
-                  <line x1="410" y1="46" x2="410" y2="62" stroke="#fff4d6" strokeWidth="0.95" />
-                  <circle cx="410" cy="43" r="1.2" fill="#09130f" />
                 </g>
               ))}
 
-              {/* Faceted Multi-Layer Heart Diamond + Micro Cross Engraving */}
+              {/* Layered Diamond Centerpiece */}
               <path
                 d="M410,56 L422,68 L410,80 L398,68 Z"
-                fill={bottomColor}
-                stroke="#f3d999"
+                fill={facetDarkFill}
+                stroke="#f5db9c"
                 strokeWidth="1.6"
               />
               <path
-                d="M410,59 L419,68 L410,77 L401,68 Z"
-                fill={`url(#${coreGradId})`}
-                stroke="#4b3009"
-                strokeWidth="0.8"
+                d="M410,60 L418,68 L410,76 L402,68 Z"
+                fill="#f5db9c"
+                stroke="#4a2308"
+                strokeWidth="0.7"
               />
-              <path
-                d="M410,62 L416,68 L410,74 L404,68 Z"
-                fill={bottomColor}
-                stroke="#fff4d6"
-                strokeWidth="0.9"
-              />
-              <line x1="406" y1="68" x2="414" y2="68" stroke="#f3d999" strokeWidth="0.8" />
-              <line x1="410" y1="64" x2="410" y2="72" stroke="#f3d999" strokeWidth="0.8" />
-              <circle cx="410" cy="68" r="2" fill="#fff4d6" />
+              <circle cx="410" cy="68" r="2.6" fill={facetDarkFill} />
 
-              {/* Safe-Cleared Top & Bottom Crown Pearls */}
-              <circle cx="410" cy="24" r="3" fill="#d9b162" stroke="#5e3c0c" strokeWidth="0.8" />
-              <circle cx="410" cy="112" r="3" fill="#d9b162" stroke="#5e3c0c" strokeWidth="0.8" />
+              {/* Top & Bottom Gold Pearls */}
+              <circle cx="410" cy="18" r="2.7" fill="#efd18a" stroke="#4a2308" strokeWidth="0.8" />
+              <circle cx="410" cy="118" r="2.7" fill="#efd18a" stroke="#4a2308" strokeWidth="0.8" />
             </g>
           )}
 
           {variant === 'crown-crest' && (
             <g className="seam-medallion">
-              {/* Compact Engraved 8-Point Carved Royal Mandala Star */}
+              {/* Outer 8-Point Royal Star Silhouette */}
               <path
-                d="M410,27 L424,52 L449,68 L424,84 L410,109 L396,84 L371,68 L396,52 Z"
-                fill={bottomColor}
+                d="M410,25 L420,52 L447,42 L431,64 L453,68 L431,72 L447,94 L420,84 L410,111 L400,84 L373,94 L389,72 L367,68 L389,64 L373,42 L400,52 Z"
+                fill={facetDarkFill}
                 stroke={`url(#${coreGradId})`}
-                strokeWidth="2.4"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
               />
-              {/* 4 Diagonal Recessed Facet Triangles with Inner Ribbing */}
+
+              {/* Diagonal Engraved Rays */}
               {diagAngles.map((deg) => (
                 <g key={deg} transform={`rotate(${deg} 410 68)`}>
-                  <path
-                    d="M410,36 L418,56 L410,68 L402,56 Z"
-                    fill="#a87628"
-                    stroke="#09130f"
-                    strokeWidth="0.9"
-                  />
-                  <line x1="410" y1="40" x2="410" y2="62" stroke="#f7e3b0" strokeWidth="0.85" />
+                  <path d="M410,33 L416,56 L410,68 Z" fill={`url(#${coreGradId})`} />
+                  <path d="M410,33 L404,56 L410,68 Z" fill={facetDarkFill} stroke="#cfa04b" strokeWidth="0.6" />
                 </g>
               ))}
-              {/* 4 Cardinal Nested Engraved Star Points */}
+
+              {/* Cardinal Engraved Facet Rays */}
               {cardinalAngles.map((deg) => (
                 <g key={deg} transform={`rotate(${deg} 410 68)`}>
-                  <path
-                    d="M410,34 L419,56 L410,68 L401,56 Z"
-                    fill={`url(#${coreGradId})`}
-                    stroke="#09130f"
-                    strokeWidth="1"
-                  />
-                  <path
-                    d="M410,41 L415,56 L410,64 L405,56 Z"
-                    fill="none"
-                    stroke="#4b3009"
-                    strokeWidth="0.9"
-                  />
-                  <line x1="410" y1="43" x2="410" y2="62" stroke="#fff4d6" strokeWidth="0.95" />
+                  <path d="M410,27 L419,56 L410,68 Z" fill="#fae7b5" stroke="#4a2308" strokeWidth="0.5" />
+                  <path d="M410,27 L401,56 L410,68 Z" fill="#cfa04b" stroke="#4a2308" strokeWidth="0.5" />
                 </g>
               ))}
-              {/* Heart Mandala Octagonal Diamond Core */}
-              <circle cx="410" cy="68" r="10.5" fill={bottomColor} stroke="#f3d999" strokeWidth="1.5" />
-              <path d="M410,60 L418,68 L410,76 L402,68 Z" fill={`url(#${coreGradId})`} stroke="#4b3009" strokeWidth="0.8" />
-              <path d="M410,63.5 L414.5,68 L410,72.5 L405.5,68 Z" fill={bottomColor} stroke="#fff4d6" strokeWidth="0.85" />
-              <circle cx="410" cy="68" r="1.8" fill="#fff4d6" />
-              <circle cx="410" cy="19" r="3" fill="#d9b162" stroke="#5e3c0c" strokeWidth="0.8" />
-              <circle cx="410" cy="117" r="3" fill="#d9b162" stroke="#5e3c0c" strokeWidth="0.8" />
+
+              {/* Central Octagonal Jewel */}
+              <circle cx="410" cy="68" r="10.5" fill={facetDarkFill} stroke="#fae7b5" strokeWidth="1.5" />
+              <path
+                d="M410,60 L418,68 L410,76 L402,68 Z"
+                fill={`url(#${coreGradId})`}
+                stroke="#4a2308"
+                strokeWidth="0.7"
+              />
+              <circle cx="410" cy="68" r="2.2" fill={facetDarkFill} />
+
+              <circle cx="410" cy="17" r="2.8" fill="#efd18a" stroke="#4a2308" strokeWidth="0.8" />
+              <circle cx="410" cy="119" r="2.8" fill="#efd18a" stroke="#4a2308" strokeWidth="0.8" />
             </g>
           )}
 
           {variant === 'tapered-rule' && (
             <g className="seam-medallion">
-              {/* Compact Engraved Lotus & Faceted Jewel Disc (r=33) */}
-              <circle cx="410" cy="68" r="33" fill={bottomColor} stroke={`url(#${coreGradId})`} strokeWidth="2.4" />
-              <circle cx="410" cy="68" r="27" stroke="#c89643" strokeWidth="1" strokeDasharray="2 2.4" />
-              {/* Center Rising Lotus Crown + Flanking Carved Petals */}
-              <path
-                d="M410,39 C419,51 428,59 410,91 C392,59 401,51 410,39 Z"
-                fill={`url(#${coreGradId})`}
-                stroke="#09130f"
-                strokeWidth="1"
+              {/* Compact Engraved Royal Medallion + Compass Lotus */}
+              <circle
+                cx="410"
+                cy="68"
+                r="29"
+                fill={facetDarkFill}
+                stroke={`url(#${coreGradId})`}
+                strokeWidth="2.2"
               />
+              <circle cx="410" cy="68" r="24" stroke="#cfa04b" strokeWidth="0.9" strokeDasharray="2 2.4" />
+
+              {diagAngles.map((deg) => (
+                <g key={deg} transform={`rotate(${deg} 410 68)`}>
+                  <path d="M410,41 L415,59 L410,68 L405,59 Z" fill="#cfa04b" stroke="#09130f" strokeWidth="0.6" />
+                </g>
+              ))}
+
+              {cardinalAngles.map((deg) => (
+                <g key={deg} transform={`rotate(${deg} 410 68)`}>
+                  <path d="M410,33 L418,57 L410,68 Z" fill="#fae7b5" stroke="#4a2308" strokeWidth="0.6" />
+                  <path d="M410,33 L402,57 L410,68 Z" fill={facetDarkFill} stroke="#cfa04b" strokeWidth="0.7" />
+                </g>
+              ))}
+
               <path
-                d="M410,46 C415,54 419,61 410,83 C401,61 405,54 410,46 Z"
-                fill="none"
-                stroke="#4b3009"
-                strokeWidth="0.9"
+                d="M410,59 L419,68 L410,77 L401,68 Z"
+                fill={facetDarkFill}
+                stroke="#fae7b5"
+                strokeWidth="1.4"
               />
-              <line x1="410" y1="45" x2="410" y2="84" stroke="#fff4d6" strokeWidth="0.95" />
-              {/* Side Petals with Carved Veins */}
-              <path
-                d="M408,88 C395,77 386,65 391,52 C398,59 404,70 408,88 Z"
-                fill="#b88433"
-                stroke="#09130f"
-                strokeWidth="0.9"
-              />
-              <path
-                d="M412,88 C425,77 434,65 429,52 C422,59 416,70 412,88 Z"
-                fill="#b88433"
-                stroke="#09130f"
-                strokeWidth="0.9"
-              />
-              <line x1="395" y1="59" x2="404" y2="79" stroke="#f7e3b0" strokeWidth="0.8" />
-              <line x1="425" y1="59" x2="416" y2="79" stroke="#f7e3b0" strokeWidth="0.8" />
-              {/* Center Diamond Core */}
-              <path d="M410,60 L417,67 L410,74 L403,67 Z" fill={bottomColor} stroke="#fff4d6" strokeWidth="1.4" />
-              <circle cx="410" cy="67" r="2.2" fill="#f3d999" />
-              <circle cx="410" cy="24" r="3" fill="#d9b162" stroke="#5e3c0c" strokeWidth="0.8" />
-              <circle cx="410" cy="110" r="3" fill="#d9b162" stroke="#5e3c0c" strokeWidth="0.8" />
-              <circle cx="410" cy="119" r="2" fill="#c89643" />
+              <circle cx="410" cy="68" r="2.8" fill="#efd18a" />
+              <circle cx="410" cy="21" r="2.8" fill="#efd18a" stroke="#4a2308" strokeWidth="0.8" />
+              <circle cx="410" cy="115" r="2.8" fill="#efd18a" stroke="#4a2308" strokeWidth="0.8" />
             </g>
           )}
         </svg>
