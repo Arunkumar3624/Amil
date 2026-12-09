@@ -45,13 +45,8 @@ function formatISO(d: Date) {
   return d.toISOString().split('T')[0];
 }
 
-function shouldShowInitialIntro(): boolean {
-  if (typeof window === 'undefined') return false;
-  return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-}
-
 export const App: React.FC = () => {
-  const [showIntro, setShowIntro] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
@@ -74,7 +69,6 @@ export const App: React.FC = () => {
   const lightboxOpenerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    setShowIntro(shouldShowInitialIntro());
     setRooms(loadStoredRooms());
   }, []);
 

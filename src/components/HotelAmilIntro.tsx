@@ -360,20 +360,16 @@ export const HotelAmilIntro: React.FC<HotelAmilIntroProps> = ({ visible, onCompl
           </svg>
         </div>
 
-        {/* Clean Centered Crest + Minimal Progress Line (No Button Clutter) */}
+        {/* Clean Centered Crest (Zero Loading Line Clutter) */}
         <div className="intro-center-stack">
           <div className="intro-crest-wrap">
             <img
               src="/images/hotel-amil-crest.png"
               alt="Hotel Amil — Royal South Indian Heritage, Rajapalayam NH-744"
               className="intro-crest-img"
+              decoding="sync"
+              fetchPriority="high"
             />
-          </div>
-
-          <div className="intro-progress-wrap" aria-hidden="true">
-            <div className="intro-progress-bar">
-              <span className="intro-progress-spark" />
-            </div>
           </div>
         </div>
       </div>
