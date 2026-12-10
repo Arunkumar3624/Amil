@@ -307,15 +307,24 @@ export const App: React.FC = () => {
         />
       )}
 
-      {/* Hero with Layered Photography */}
+      {/* Hero with Full-Bleed Ambient 10s Video Background */}
       <main id="main-content">
-      <section id="hero" className="hero">
-        <div className="hero-bg-art" aria-hidden="true">
-          <div className="hero-glow hero-glow-1" />
-          <div className="hero-glow hero-glow-2" />
+      <section id="hero" className="hero hero-video-section">
+        <div className="hero-video-bg" aria-hidden="true">
+          <video
+            className="hero-video-el"
+            src="/video/gemini_generated_video_fd20f0c0.mp4"
+            poster="/images/facilities/amil-building.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+          <div className="hero-video-scrim" />
         </div>
 
-        <div className="container hero-stage">
+        <div className="container hero-stage hero-stage--cinema">
           <div className="hero-copy">
             <span className="eyebrow">Rajapalayam · NH-744 Madurai–Tenkasi Road</span>
             <h1>
@@ -325,22 +334,6 @@ export const App: React.FC = () => {
             <p className="hero-lead">
               A 3-star hotel on <strong>NH-744 in Rajapalayam, Virudhunagar District</strong>, with air-conditioned rooms, an outdoor pool, Saffron Restaurant, Amil Bakery, Kings Bar, and banquet facilities.
             </p>
-          </div>
-
-          <div className="hero-visual-stack">
-            <div className="hero-photo-primary">
-              <img
-                src="/images/lifestyle/suite-flagship.jpg"
-                alt="Hotel Amil Rajapalayam Air-Conditioned Wooden Room"
-              />
-            </div>
-            <div className="hero-photo-overlap">
-              <img
-                src="/images/lifestyle/pool-twilight.jpg"
-                alt="Hotel Amil Outdoor Pool at Twilight"
-              />
-              <span className="overlap-caption">Outdoor Pool &amp; Foothill Views</span>
-            </div>
           </div>
         </div>
       </section>

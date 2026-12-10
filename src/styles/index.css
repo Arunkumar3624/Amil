@@ -957,41 +957,54 @@ h1 em, h2 em {
 }
 
 /* ==========================================================================
-   HERO WITH LAYERED REAL PHOTOGRAPHY (FITS ABOVE FOLD WITH BOOKING SHEET)
+   FULL-BLEED AMBIENT VIDEO HERO (NO PLAYER CONTROLS)
    ========================================================================== */
 .hero {
   position: relative;
-  padding: 6rem 0 5.4rem;
-  background: radial-gradient(circle at 15% 22%, #1a332a 0%, #0c1713 70%);
+  padding: 7.4rem 0 6.6rem;
+  min-height: clamp(500px, 70vh, 640px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #08130f;
   overflow: hidden;
 }
 
-.hero-bg-art {
+.hero-video-bg {
   position: absolute;
   inset: 0;
+  width: 100%;
   pointer-events: none;
+  overflow: hidden;
 }
 
-.hero-glow {
+.hero-video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transform: scale(1.06);
+  display: block;
+}
+
+.hero-video-scrim {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(115px);
-}
-
-.hero-glow-1 {
-  width: 480px;
-  height: 480px;
-  top: -100px;
-  right: 8%;
-  background: rgba(200, 155, 84, 0.14);
-}
-
-.hero-glow-2 {
-  width: 380px;
-  height: 380px;
-  bottom: 0;
-  left: -60px;
-  background: rgba(44, 94, 77, 0.25);
+  inset: 0;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(6, 17, 13, 0.92) 0%,
+      rgba(8, 22, 16, 0.72) 34%,
+      rgba(9, 23, 17, 0.24) 58%,
+      rgba(7, 18, 13, 0.08) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(7, 17, 13, 0.5) 0%,
+      transparent 22%,
+      transparent 72%,
+      rgba(7, 17, 13, 0.76) 100%
+    );
 }
 
 .hero-stage {
@@ -1003,130 +1016,25 @@ h1 em, h2 em {
   align-items: center;
 }
 
+.hero-stage--cinema {
+  margin: auto;
+}
+
+.hero-copy {
+  max-width: 530px;
+}
+
 .hero-copy h1 {
   font-size: clamp(2.6rem, 4.15vw, 3.85rem);
   margin-bottom: 1rem;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
 
 .hero-lead {
   font-size: 0.98rem;
-  color: var(--text-light-muted);
-  max-width: 500px;
-  margin-bottom: 1.65rem;
-}
-
-.hero-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-bottom: 1.85rem;
-}
-
-.hero-metrics {
-  display: flex;
-  align-items: center;
-  gap: 1.65rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(200, 155, 84, 0.22);
-}
-
-.metric-val {
-  display: block;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--gold-light);
-  line-height: 1.1;
-}
-
-.metric-lbl {
-  font-size: 0.74rem;
-  color: var(--text-light-muted);
-}
-
-.metric-sep {
-  width: 1px;
-  height: 30px;
-  background: rgba(200, 155, 84, 0.22);
-}
-
-/* Layered Overlapping Hero Photos */
-.hero-visual-stack {
-  position: relative;
-  padding-bottom: 1.75rem;
-  padding-left: 1.5rem;
-}
-
-.hero-photo-primary {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid rgba(231, 203, 146, 0.34);
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
-}
-
-.hero-photo-primary img {
-  width: 100%;
-  height: 350px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.9s var(--ease-lux);
-}
-
-.hero-photo-primary:hover img {
-  transform: scale(1.03);
-}
-
-.floating-3d-trigger {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.52rem 0.95rem;
-  border-radius: 99px;
-  border: 1px solid rgba(231, 203, 146, 0.55);
-  background: rgba(12, 23, 19, 0.86);
-  backdrop-filter: blur(10px);
-  color: var(--gold-light);
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.floating-3d-trigger:hover {
-  background: var(--gold);
-  color: #101b17;
-}
-
-.hero-photo-overlap {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 215px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid rgba(231, 203, 146, 0.48);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
-  background: rgba(16, 30, 25, 0.94);
-  backdrop-filter: blur(8px);
-}
-
-.hero-photo-overlap img {
-  width: 100%;
-  height: 118px;
-  object-fit: cover;
-  display: block;
-}
-
-.overlap-caption {
-  display: block;
-  padding: 0.42rem 0.7rem;
-  font-size: 0.69rem;
-  font-weight: 600;
-  color: var(--gold-light);
-  letter-spacing: 0.03em;
+  color: rgba(244, 239, 230, 0.9);
+  max-width: 495px;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
 /* ==========================================================================
@@ -4988,26 +4896,27 @@ h1 em, h2 em {
     display: none;
   }
   .hero {
-    padding: 5.8rem 0 5.5rem;
+    padding: 6.2rem 0 4.6rem;
+    min-height: 420px;
   }
-  .hero-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.65rem;
-    align-items: start;
+  .hero-video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0;
   }
-  .metric-sep {
-    display: none;
+  .hero-video-el {
+    object-position: 62% center;
   }
-  .metric-val {
-    font-size: 1.05rem;
-    white-space: nowrap;
-  }
-  .metric-lbl {
-    display: block;
-    margin-top: 0.22rem;
-    font-size: 0.68rem;
-    line-height: 1.32;
+  .hero-video-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(6, 17, 13, 0.68) 0%,
+        rgba(8, 20, 15, 0.72) 52%,
+        rgba(6, 15, 11, 0.9) 100%
+      );
   }
   .dining-dark-backdrop,
   .event-sheet-dark {
@@ -5017,18 +4926,6 @@ h1 em, h2 em {
   .event-sheet-ivory {
     margin: -1.1rem 0.4rem 0;
     padding: 1.45rem;
-  }
-  .hero-visual-stack {
-    padding-left: 0;
-    padding-bottom: 0;
-  }
-  .hero-photo-primary img {
-    height: 290px;
-  }
-  .hero-photo-overlap {
-    position: static;
-    width: 100%;
-    margin-top: 0.85rem;
   }
   .res-bar-form,
   .dining-compact-grid,
