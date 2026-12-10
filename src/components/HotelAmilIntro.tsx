@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { HotelAmilLogo } from './HotelAmilLogo';
 
 interface HotelAmilIntroProps {
   visible: boolean;
@@ -360,16 +361,10 @@ export const HotelAmilIntro: React.FC<HotelAmilIntroProps> = ({ visible, onCompl
           </svg>
         </div>
 
-        {/* Clean Centered Crest (Zero Loading Line Clutter) */}
+        {/* Old Animated SVG Hotel Amil Logo Centered Inside Mandala Rings */}
         <div className="intro-center-stack">
           <div className="intro-crest-wrap">
-            <img
-              src="/images/hotel-amil-crest.png"
-              alt="Hotel Amil — Royal South Indian Heritage, Rajapalayam NH-744"
-              className="intro-crest-img"
-              decoding="sync"
-              fetchPriority="high"
-            />
+            <HotelAmilLogo variant="full" tone="gold" animated={visible} className="amil-intro-svg" />
           </div>
         </div>
       </div>

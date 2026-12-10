@@ -558,24 +558,93 @@ html[data-reduced-motion="true"] .intro-overlay {
 }
 
 .intro-crest-wrap {
-  width: min(365px, 62vw, 42dvh);
+  width: min(355px, 62vw, 40dvh);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.intro-crest-img {
+.amil-intro-svg {
   width: 100%;
   height: auto;
   display: block;
-  opacity: 1;
   filter:
-    drop-shadow(0 16px 38px rgba(0, 0, 0, 0.85))
-    drop-shadow(0 0 24px rgba(242, 210, 136, 0.24));
+    drop-shadow(0 18px 40px rgba(0, 0, 0, 0.78))
+    drop-shadow(0 0 22px rgba(231, 203, 146, 0.2));
 }
 
-.intro-overlay.animate .intro-crest-img {
-  animation: crestLogoSettle 0.7s var(--ease-lux) forwards;
+.amil-svg-animated .facade-fill {
+  opacity: 0;
+  animation: fadeSoft 0.8s ease 1.15s forwards;
+}
+
+.amil-svg-animated .draw-portico {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: svgDraw 0.9s var(--ease-lux) 0.1s forwards;
+}
+
+.amil-svg-animated .draw-wing {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: svgDraw 1.05s var(--ease-lux) 0.3s forwards;
+}
+
+.amil-svg-animated .draw-tower {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: svgDraw 1.1s var(--ease-lux) 0.45s forwards;
+}
+
+.amil-svg-animated .draw-windows {
+  opacity: 0;
+  animation: fadeSoft 0.55s ease forwards;
+}
+.amil-svg-animated .floor-0 { animation-delay: 0.72s; }
+.amil-svg-animated .floor-1 { animation-delay: 0.84s; }
+.amil-svg-animated .floor-2 { animation-delay: 0.96s; }
+.amil-svg-animated .floor-3 { animation-delay: 1.08s; }
+
+.amil-svg-animated .logo-arc {
+  opacity: 0;
+  transform-origin: center;
+  animation: arcSweep 0.85s var(--ease-lux) 0.75s forwards;
+}
+
+.amil-svg-animated .logo-wordmark-group {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: riseIn 0.85s var(--ease-lux) 1.15s forwards;
+}
+
+.amil-svg-animated .logo-starburst-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starBloom 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) 1.25s both;
+}
+
+.amil-svg-animated .flourish-loop,
+.amil-svg-animated .flourish-loop-inner {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: svgDraw 0.9s var(--ease-lux) 1.4s forwards;
+}
+
+.amil-svg-animated .flourish-line-left,
+.amil-svg-animated .flourish-line-right {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: svgDraw 0.65s var(--ease-lux) 1.65s forwards;
+}
+
+.amil-svg-animated .flourish-head {
+  opacity: 0;
+  animation: fadeSoft 0.35s ease 2.05s forwards;
+}
+
+.amil-svg-animated .logo-tagline {
+  opacity: 0;
+  animation: fadeSoft 0.6s ease 1.9s forwards;
 }
 
 .intro-bottom-motto {
@@ -4908,14 +4977,15 @@ h1 em, h2 em {
   }
   .hero-video-el {
     object-position: 62% center;
+    filter: brightness(1.18) contrast(1.04) saturate(1.06);
   }
   .hero-video-scrim {
     background:
       linear-gradient(
         180deg,
-        rgba(6, 17, 13, 0.68) 0%,
-        rgba(8, 20, 15, 0.72) 52%,
-        rgba(6, 15, 11, 0.9) 100%
+        rgba(6, 17, 13, 0.44) 0%,
+        rgba(8, 20, 15, 0.38) 52%,
+        rgba(6, 15, 11, 0.72) 100%
       );
   }
   .dining-dark-backdrop,
